@@ -82,6 +82,9 @@ class DashboardController extends Controller
             'low_stock_products' => Product::query()
                 ->with('translations', 'images')
                 ->where('stock', '<=', 3)
+                // A product that is already paused is not a restock warning,
+                // so it comes after the ones still on sale.
+                ->orderByDesc('is_available')
                 ->orderBy('stock')
                 ->orderBy('id')
                 ->take(8)

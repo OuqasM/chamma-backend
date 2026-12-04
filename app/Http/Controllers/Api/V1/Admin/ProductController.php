@@ -39,6 +39,9 @@ class ProductController extends Controller
     {
         $query = Product::query()
             ->with(['translations', 'images', 'brand', 'categories', 'variants'])
+            // Products the shop can sell lead the list; the paused ones sit
+            // beneath them however recently they were edited.
+            ->orderByDesc('is_available')
             // The bottle the owner just put back on the shelf leads the list,
             // ahead of whatever was merely touched last. NULL sorts last on a
             // descending order in both MySQL and SQLite, so products that have

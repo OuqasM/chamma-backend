@@ -48,6 +48,10 @@ class ProductFeedController extends Controller
         $products = Product::query()
             ->active()
             ->with(['translations', 'images', 'brand.translations', 'categories.translations'])
+            // Out-of-stock items stay in the feed — Google lists them with
+            // their availability — but they come after everything buyable.
+            ->orderByDesc('products.is_available')
+            ->orderBy('products.id')
             ->get();
 
         $items = $products

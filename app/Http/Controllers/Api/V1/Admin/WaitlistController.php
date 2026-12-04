@@ -222,6 +222,9 @@ class WaitlistController extends Controller
         return Product::query()
             ->active()
             ->with('translations')
+            // Available products first, so the dropdown leads with something
+            // the owner can actually sell; the paused ones follow.
+            ->orderByDesc('is_available')
             ->orderBy('id')
             ->get()
             ->map(fn (Product $product) => [

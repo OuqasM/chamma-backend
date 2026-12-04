@@ -272,6 +272,12 @@ class CatalogService
     {
         $locale ??= App::getLocale();
 
+        // An unavailable product stays on the shelf so a shopper can find it
+        // and join the back-in-stock list, but it must never interrupt the
+        // shelf: whatever the sort, what can be bought comes first and what
+        // cannot comes last. This clause leads every sort for that reason.
+        $query->orderByDesc('products.is_available');
+
         return match ($sort) {
             'newest' => $query->orderByDesc('products.created_at')->orderByDesc('products.id'),
             'price_asc' => $query->orderByRaw('products.price ASC')->orderBy('products.id'),
@@ -434,6 +440,9 @@ class CatalogService
                     $q->orWhereHas('categories', fn ($c) => $c->whereIn('categories.id', $categoryIds));
                 }
             })
+            // A suggestion is only worth making if it can be bought: available
+            // siblings first, the paused ones after them.
+            ->orderByDesc('products.is_available')
             ->orderByDesc('sales_count')
             ->take($limit)
             ->get();
