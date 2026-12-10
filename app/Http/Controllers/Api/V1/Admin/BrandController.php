@@ -36,7 +36,7 @@ class BrandController extends Controller
     public function store(BrandRequest $request): JsonResponse
     {
         $brand = DB::transaction(function () use ($request) {
-            $data = $request->safe()->only(['name', 'slug', 'origin', 'logo', 'position', 'is_active']);
+            $data = $request->safe()->only(['name', 'slug', 'section', 'origin', 'logo', 'position', 'is_active']);
             // Coerce a submitted checkbox, but let the column default apply
             // when the admin says nothing, so nothing is silently hidden.
             if ($request->exists('is_active') && $request->input('is_active') !== null) {
@@ -67,7 +67,7 @@ class BrandController extends Controller
     public function update(BrandRequest $request, Brand $brand): JsonResponse
     {
         DB::transaction(function () use ($request, $brand) {
-            $data = $request->safe()->only(['name', 'slug', 'origin', 'logo', 'position', 'is_active']);
+            $data = $request->safe()->only(['name', 'slug', 'section', 'origin', 'logo', 'position', 'is_active']);
             // Coerce a submitted checkbox, but let the column default apply
             // when the admin says nothing, so nothing is silently hidden.
             if ($request->exists('is_active') && $request->input('is_active') !== null) {

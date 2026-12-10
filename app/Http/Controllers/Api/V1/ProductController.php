@@ -88,7 +88,7 @@ class ProductController extends Controller
     {
         $filters = [];
 
-        foreach (['search', 'brand', 'category', 'sort'] as $key) {
+        foreach (['search', 'brand', 'category', 'section', 'sort'] as $key) {
             $value = $request->query($key);
 
             if (is_string($value) && trim($value) !== '') {

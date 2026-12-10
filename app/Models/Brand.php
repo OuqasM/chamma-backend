@@ -14,9 +14,12 @@ class Brand extends Model
 
     protected string $translationForeignKey = 'brand_id';
 
+    public const SECTIONS = ['perfumes', 'skincare'];
+
     protected $fillable = [
         'name',
         'slug',
+        'section',
         'logo',
         'origin',
         'position',
@@ -57,5 +60,14 @@ class Brand extends Model
             ->orderByRaw('case when position = 0 then id else 0 end')
             ->orderBy('name')
             ->orderBy('id');
+    }
+
+    public function scopeSection($query, ?string $section)
+    {
+        if (is_string($section) && in_array($section, self::SECTIONS, true)) {
+            $query->where('section', $section);
+        }
+
+        return $query;
     }
 }

@@ -229,6 +229,10 @@ class CatalogService
             $query->inStock();
         }
 
+        if ($this->filled($filters, 'section')) {
+            $query->whereHas('brand', fn ($q) => $q->where('brands.section', $filters['section']));
+        }
+
         if ($this->filled($filters, 'category')) {
             $query->whereHas('categories', fn ($q) => $q
                 ->where('categories.slug', $filters['category'])

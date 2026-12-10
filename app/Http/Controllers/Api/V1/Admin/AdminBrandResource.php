@@ -23,6 +23,7 @@ class AdminBrandResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
+            'section' => $this->section,
             // The canonical, single name — not a locale-dependent one.
             'name' => $this->singleName(),
             'tagline' => $this->translated('tagline', $locale),

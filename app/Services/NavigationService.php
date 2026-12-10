@@ -90,7 +90,7 @@ class NavigationService
             ->orderBy('brands.name')
             ->orderBy('brands.id');
 
-        $columns = ['brands.id', 'brands.slug', 'brands.logo', 'brands.name as canonical_name'];
+        $columns = ['brands.id', 'brands.slug', 'brands.section', 'brands.logo', 'brands.name as canonical_name'];
 
         foreach ($aliases as $alias) {
             $columns[] = "$alias.name as {$alias}_name";
@@ -100,6 +100,7 @@ class NavigationService
         return $query->get($columns)->map(fn ($row) => [
             'id' => $row->id,
             'slug' => $row->slug,
+            'section' => $row->section,
             // Translations first, in chain order, with the canonical column as the
             // last resort — the same precedence `translated()` applies. A brand
             // with no translation row at all still shows its latin name here,

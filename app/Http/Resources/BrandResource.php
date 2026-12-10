@@ -17,6 +17,7 @@ class BrandResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
+            'section' => $this->section,
             'name' => $this->name($locale),
             'tagline' => $this->translated('tagline', $locale),
             'description' => $this->description($locale),

@@ -22,6 +22,7 @@ class BrandRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:120'],
             'slug' => ['nullable', 'string', 'max:140', 'alpha_dash', Rule::unique('brands', 'slug')->ignore($brandId)],
+            'section' => ['required', 'string', Rule::in(\App\Models\Brand::SECTIONS)],
             'origin' => ['nullable', 'string', 'max:80'],
             'logo' => ['nullable', 'string', 'max:255'],
             'position' => ['sometimes', 'integer', 'min:0', 'max:999'],

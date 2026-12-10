@@ -15,6 +15,11 @@ class OfferController extends Controller
     {
         $filters = ['on_sale' => true, 'sort' => 'featured'];
 
+        $section = $request->query('section');
+        if (is_string($section) && trim($section) !== '') {
+            $filters['section'] = trim($section);
+        }
+
         return ProductResourceCollection::make(
             $this->catalog->paginate($filters, $this->perPage($request)),
             $filters,
